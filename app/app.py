@@ -3,13 +3,14 @@ import logging
 from .settings import settings
 from .config import run, _init
 from .library_sync import library_sync
-from .web import app
+from . import create_app
 from .logging_config import configure_logging
 
 logger = logging.getLogger(__name__)
 
 
 def main():
+    app = create_app()
     configure_logging()
     settings.validate()
     try:
