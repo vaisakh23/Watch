@@ -11,7 +11,7 @@ from ..helpers.library import group_rows, metadata_for, topic_list
 from ..helpers.presentation import page
 from ..helpers.tmdb import enrich_tmdb, tmdb_state
 from ..settings import settings
-from ..telegram import maybe_sync, start_sync, sync_state
+from ..library_sync import library_sync
 
 library_blueprint = Blueprint("library", __name__)
 logger = logging.getLogger(__name__)
@@ -32,7 +32,7 @@ def lib():
     # - q is the search text, e.g. /lib?q=Interstellar.
     # - t is a Telegram topic ID, e.g. /lib?t=123.
     q, t = request.args.get("q", "").strip(), request.args.get("t", "")
-    maybe_sync(chat)
+    library_sync.maybe_start(chat)
     enrich_tmdb(chat)
     topics = topic_list(chat)
     sections, grid = [], None
@@ -75,7 +75,7 @@ def lib_status():
     if not authed():
         abort(403)
     chat = required_chat()
-    st = sync_state.get(chat, {})
+    st = library_sync.status(chat)
     r = dbx("SELECT synced_at FROM meta WHERE chat=?", (chat,))
     metadata = tmdb_state.get(chat, {})
     return jsonify(
@@ -98,7 +98,7 @@ def lib_sync():
     if not authed():
         abort(403)
     chat = required_chat()
-    start_sync(chat, changes=request.form.get("changes") == "1")
+    library_sync.start(chat, changes=request.form.get("changes") == "1")
     return redirect("/lib")
 
 
