@@ -11,7 +11,7 @@ from .queries import group_rows, metadata_for, topic_list
 from ..web.presentation import page
 from ..integrations.tmdb import enrich_tmdb, tmdb_state
 from ..settings import settings
-from ..library_sync import library_sync
+from .sync import library_sync
 
 library_blueprint = Blueprint("library", __name__)
 logger = logging.getLogger(__name__)

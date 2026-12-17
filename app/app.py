@@ -2,7 +2,7 @@ import logging
 
 from .settings import settings
 from .config import run, _init
-from .library_sync import library_sync
+from .library.sync import library_sync
 from . import create_app
 from .logging_config import configure_logging
 

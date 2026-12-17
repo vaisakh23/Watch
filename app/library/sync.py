@@ -6,14 +6,11 @@ import os
 import threading
 import time
 
-from telethon import events, functions
-
-from . import config
-from .config import loop, _peer
-from .persistence.sqlite import db, dbx, dblock
-from .media import VIDEO_EXT, apply_alias, make_key, parse
-from .settings import settings
-from .telegram import invalidate_message
+from ..config import loop
+from ..integrations.telegram import TelegramLibraryAdapter, invalidate_message
+from ..persistence.sqlite import db, dblock
+from ..media import VIDEO_EXT, apply_alias, make_key, parse
+from ..settings import settings
 
 logger = logging.getLogger(__name__)
 
@@ -88,48 +85,6 @@ class SQLiteLibraryRepository:
             "INSERT OR REPLACE INTO meta VALUES (?,?,?)",
             (chat, last_id, synced_at),
         )
-
-
-class TelethonLibraryAdapter:
-    """Telegram operations used by the library sync module."""
-
-    @property
-    def client(self):
-        return config.client
-
-    async def resolve_group(self, chat):
-        peer = await _peer(chat)
-        return await self.client.get_entity(peer)
-
-    async def forum_topics(self, entity):
-        result = await self.client(
-            functions.messages.GetForumTopicsRequest(
-                peer=entity,
-                offset_date=0,
-                offset_id=0,
-                offset_topic=0,
-                limit=100,
-            )
-        )
-        return result.topics
-
-    async def get_messages(self, entity, ids):
-        return await self.client.get_messages(entity, ids=ids)
-
-    def iter_messages(self, entity, min_id):
-        return self.client.iter_messages(entity, min_id=min_id)
-
-    async def configured_chat(self):
-        chat = config._configured_chat_id
-        if chat is None:
-            chat = await config._resolve_configured_group()
-            config._configured_chat_id = chat
-        return chat
-
-    def add_handlers(self, on_message, on_deleted):
-        self.client.add_event_handler(on_message, events.NewMessage())
-        self.client.add_event_handler(on_message, events.MessageEdited())
-        self.client.add_event_handler(on_deleted, events.MessageDeleted())
 
 
 def _is_media(file):
@@ -363,7 +318,7 @@ class LibrarySync:
 
 
 library_sync = LibrarySync(
-    TelethonLibraryAdapter(),
+    TelegramLibraryAdapter(),
     SQLiteLibraryRepository(),
     invalidate_message,
     settings.sync_every,

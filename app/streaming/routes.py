@@ -12,7 +12,7 @@ from ..auth.session import authed
 from ..web.chat import required_chat
 from .ranges import parse_range
 from ..settings import settings
-from ..telegram import _get_msg, _next
+from ..integrations.telegram import _get_msg, _next
 
 streaming_blueprint = Blueprint("streaming", __name__)
 logger = logging.getLogger(__name__)
