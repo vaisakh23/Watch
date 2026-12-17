@@ -1,14 +1,49 @@
 # TG UI
 
-A small Telegram media library and streaming interface for Termux and desktop Linux. It uses Telethon for Telegram access and Flask for the local web UI.
+A local web app for browsing and streaming media from one Telegram group. It uses Flask for the web interface and Telethon for Telegram access.
+
+## Requirements
+
+- Python 3.9 or later
+- [`uv`](https://docs.astral.sh/uv/)
+- A Telegram account that can read the configured group's history
+
+## Setup
+
+1. Create a Telegram API app at [my.telegram.org](https://my.telegram.org).
+2. Add these settings to `.env` or your environment:
+
+   ```env
+   TELEGRAM_API_ID=your_api_id
+   TELEGRAM_API_HASH=your_api_hash
+   TG_GROUP=@your_group
+   ```
+
+   `TG_GROUP` can be a group's `@username` or numeric ID.
+3. Install dependencies:
+
+   ```sh
+   uv sync
+   ```
 
 ## Run
 
-1. Create a Telegram API application at [my.telegram.org](https://my.telegram.org) and set `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` in `.env` or the environment.
-2. Set `TG_GROUP` to the one group to index, using its `@username` or numeric Telegram ID. Sign in with an account that belongs to the group and can read its history.
-3. For movie and TV posters and metadata, create a TMDB API Read Access Token in your TMDB account settings and set `TMDB_ACCESS_TOKEN` in `.env`. `TMDB_API_KEY` (v3 key) also works. Metadata is matched and cached locally as the library loads; set `TMDB_LANGUAGE` to change the default `en-US` search language.
-4. Install dependencies with `uv sync`.
-5. Start the app with `uv run tg-ui` (or `uv run python -m app`).
-6. Open `http://localhost:5000` and sign in to Telegram. The configured group's library opens after login.
+Start the app:
 
-The app stores its session and media index in your home directory: `~/tg_ui_session` and `~/tg_library.db`. It binds to `127.0.0.1` by default; set `TG_UI_HOST` if you need a different bind address. The app only browses and streams files from `TG_GROUP`; chat browsing, messaging, and downloads are not available. If the group cannot be resolved after login, check that the username or ID is correct and that the account is a member.
+```sh
+uv run tg-ui
+```
+
+You can also run `uv run python -m app`. Open [http://localhost:5000](http://localhost:5000) and sign in to Telegram. The configured group's library appears after login.
+
+## Optional TMDB metadata
+
+Set `TMDB_ACCESS_TOKEN` or `TMDB_API_KEY` to show movie and TV metadata. Set `TMDB_LANGUAGE` to change the default language (`en-US`). Metadata is cached locally.
+
+## Data and settings
+
+- Telegram session: `~/tg_ui_session`
+- Media index: `~/tg_library.db`
+- Host: `127.0.0.1` by default; change with `TG_UI_HOST`.
+
+The app browses and streams media from `TG_GROUP`. It does not provide chat browsing, messaging, or downloads. If the group cannot be resolved, check its ID and confirm your account is a member.
