@@ -1,6 +1,6 @@
 from ..auth.routes import auth_blueprint
 from ..library.routes import library_blueprint
-from .streaming import streaming_blueprint
+from ..streaming.routes import streaming_blueprint
 
 
 def register_routes(app):
