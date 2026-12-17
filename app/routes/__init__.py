@@ -1,5 +1,5 @@
 from ..auth.routes import auth_blueprint
-from .library import library_blueprint
+from ..library.routes import library_blueprint
 from .streaming import streaming_blueprint
 
 

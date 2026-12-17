@@ -7,7 +7,7 @@ from difflib import SequenceMatcher
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from ..database import db, dbx, dblock
+from ..persistence.sqlite import db, dbx, dblock
 from ..settings import settings
 
 logger = logging.getLogger(__name__)

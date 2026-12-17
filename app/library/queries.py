@@ -1,6 +1,6 @@
-from ..database import dbx
-from .presentation import human
-from .tmdb import metadata_for
+from ..persistence.sqlite import dbx
+from ..web.presentation import human
+from ..integrations.tmdb import metadata_for
 
 
 def topic_list(chat):

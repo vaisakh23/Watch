@@ -9,7 +9,7 @@ from flask import Blueprint, Response, abort, request
 
 from ..config import run
 from ..auth.session import authed
-from ..helpers.chat import required_chat
+from ..web.chat import required_chat
 from ..helpers.streaming import parse_range
 from ..settings import settings
 from ..telegram import _get_msg, _next

@@ -10,7 +10,7 @@ from telethon import events, functions
 
 from . import config
 from .config import loop, _peer
-from .database import db, dbx, dblock
+from .persistence.sqlite import db, dbx, dblock
 from .media import VIDEO_EXT, apply_alias, make_key, parse
 from .settings import settings
 from .telegram import invalidate_message

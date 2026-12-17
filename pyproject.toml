@@ -18,7 +18,10 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.package-data]
-app = ["templates/*.html", "templates/components/*.html", "static/*"]
+app = ["templates/*.html", "templates/**/*.html", "static/*"]
+
+[tool.setuptools.packages.find]
+include = ["app", "app.*"]
 
 [tool.uv]
 package = true

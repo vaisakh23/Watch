@@ -3,7 +3,7 @@
 import sqlite3
 import threading
 
-from .settings import settings
+from ..settings import settings
 
 # ----------------------------- database -----------------------------
 

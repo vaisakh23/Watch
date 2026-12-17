@@ -4,12 +4,12 @@ from urllib.parse import quote
 
 from flask import Blueprint, abort, jsonify, redirect, request
 
-from ..database import db, dbx, dblock
+from ..persistence.sqlite import db, dbx, dblock
 from ..auth.session import authed
-from ..helpers.chat import default_chat, required_chat
-from ..helpers.library import group_rows, metadata_for, topic_list
-from ..helpers.presentation import page
-from ..helpers.tmdb import enrich_tmdb, tmdb_state
+from ..web.chat import default_chat, required_chat
+from .queries import group_rows, metadata_for, topic_list
+from ..web.presentation import page
+from ..integrations.tmdb import enrich_tmdb, tmdb_state
 from ..settings import settings
 from ..library_sync import library_sync
 

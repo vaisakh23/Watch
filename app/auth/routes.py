@@ -4,7 +4,7 @@ from telethon.errors import SessionPasswordNeededError
 from .. import config
 from ..config import run
 from .session import authed, err_redirect, state
-from ..helpers.presentation import page
+from ..web.presentation import page
 
 auth_blueprint = Blueprint("auth", __name__)
 

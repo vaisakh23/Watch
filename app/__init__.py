@@ -3,7 +3,7 @@ from flask import Flask
 
 def create_app():
     """Build and configure the Flask application."""
-    from .helpers.presentation import human
+    from .web.presentation import human
     from .routes import register_routes
 
     app = Flask(__name__)

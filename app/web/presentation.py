@@ -17,9 +17,9 @@ def page(**kw):
     kw.setdefault("port", settings.port)
     template = {
         "login": "auth/login.html",
-        "group_error": "group_error.html",
-        "lib": "library.html",
-        "show": "show.html",
+        "group_error": "library/group_error.html",
+        "lib": "library/index.html",
+        "show": "library/show.html",
     }.get(kw.pop("view"))
     if template is None:
         raise ValueError("Unknown page view")
