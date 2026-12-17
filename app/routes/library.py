@@ -5,7 +5,7 @@ from urllib.parse import quote
 from flask import Blueprint, abort, jsonify, redirect, request
 
 from ..database import db, dbx, dblock
-from ..helpers.auth import authed
+from ..auth.session import authed
 from ..helpers.chat import default_chat, required_chat
 from ..helpers.library import group_rows, metadata_for, topic_list
 from ..helpers.presentation import page

@@ -16,7 +16,7 @@ def page(**kw):
     kw.setdefault("chat", "")
     kw.setdefault("port", settings.port)
     template = {
-        "login": "login.html",
+        "login": "auth/login.html",
         "group_error": "group_error.html",
         "lib": "library.html",
         "show": "show.html",

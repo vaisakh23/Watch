@@ -8,7 +8,7 @@ from urllib.parse import quote
 from flask import Blueprint, Response, abort, request
 
 from ..config import run
-from ..helpers.auth import authed
+from ..auth.session import authed
 from ..helpers.chat import required_chat
 from ..helpers.streaming import parse_range
 from ..settings import settings
